@@ -567,10 +567,10 @@ SUPERSCRIPT_DIGITS = "⁰¹²³⁴⁵⁶⁷⁸⁹"
 
 def normalize_name_prefix(prefix: Optional[str]) -> str:
     cleaned = str(prefix or "").replace(" ", "").strip()[:6]
-    return cleaned if cleaned else "ᴀʙɪʀ"
+    return cleaned if cleaned else "Arafat"
 
 
-def generate_random_name(prefix: str = "ᴀʙɪʀ") -> str:
+def generate_random_name(prefix: str = "Arafat") -> str:
     base = normalize_name_prefix(prefix)
     suffix = "".join(random.choices(SUPERSCRIPT_DIGITS, k=5))
     return f"{base}{suffix}"
@@ -1317,7 +1317,7 @@ class AccountGenerator:
     def create_one(
         cls,
         region: str = "BD",
-        prefix: str = "ᴀʙɪʀ",
+        prefix: str = "Arafat",
         session: Optional[requests.Session] = None,
         custom_password: Optional[str] = None,
         output_filename: Optional[str] = None,
@@ -1645,7 +1645,7 @@ class AccountGenerator:
         cls,
         count: int = 4,
         region: str = "BD",
-        prefix: str = "ᴀʙɪʀ",
+        prefix: str = "Arafat",
         active_mode: bool = True,
         callback=None,
         bio: Optional[str] = None,
