@@ -108,9 +108,9 @@ class Config:
         "SAC": "es", "LK": "en", "VN": "vi", "BR": "pt", "NA": "en"
     }
 
-    BRAND = "Developer Abir"
-    PASSWORD_PREFIX = "ABIR"
-    NICK_PREFIX = "ᴀʙɪʀ"
+    BRAND = "Developer Arafat"
+    PASSWORD_PREFIX = "ARAFAT"
+    NICK_PREFIX = "Arafat"
 
 
 REGIONAL_IPS = {
@@ -576,7 +576,7 @@ def generate_random_name(prefix: str = "ᴀʙɪʀ") -> str:
     return f"{base}{suffix}"
 
 
-PASSWORD_BASE = "ABIR_OFFICIAL_"
+PASSWORD_BASE = "Arafat_OFFICIAL_"
 
 
 def generate_password() -> str:
