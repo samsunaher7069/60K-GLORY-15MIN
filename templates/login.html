@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>𝗗𝗘𝗩 𝗔𝗥𝗔𝗙𝗔𝗧 𝗚𝗟𝗢𝗥𝗬 — Sign In</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<style>
+:root{
+  --bg:#1f1f1f;--panel:#262626;--panel2:#1a1a1a;--line:rgba(237,234,235,.11);
+  --text:#edeaeb;--dim:#b9c1c8;--muted:#7d8892;--gold:#f8cd5a;--peach:#fad6b7;--slate:#607189;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,sans-serif}
+html,body{min-height:100%}
+body{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;
+  background:
+    radial-gradient(ellipse 78% 54% at 12% 0%,rgba(248,205,90,.075),transparent 55%),
+    radial-gradient(ellipse 68% 48% at 92% 100%,rgba(250,214,183,.055),transparent 52%),
+    linear-gradient(160deg,#1f1f1f 0%,#181818 56%,#1f1f1f 100%);
+  color:var(--text);
+}
+.card{
+  width:100%;max-width:430px;padding:38px 34px;border-radius:20px;
+  background:#262626;border:1px solid var(--line);
+  box-shadow:0 26px 70px rgba(0,0,0,.4),inset 0 1px rgba(237,234,235,.05);
+  animation:loginIn .5s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes loginIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+.logo-row{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.logo-box{
+  width:52px;height:52px;flex:0 0 52px;border-radius:14px;
+  background:#1a1a1a;border:1px solid rgba(248,205,90,.35);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.logo-box img{display:block;width:100%;height:100%;object-fit:contain}
+.brand-name{font-family:Orbitron,sans-serif;font-size:19px;font-weight:900;letter-spacing:1.6px;color:var(--text)}
+.brand-sub{color:var(--muted);font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-top:3px}
+.tabs{display:flex;gap:6px;padding:5px;border-radius:11px;background:#1a1a1a;border:1px solid var(--line);margin-bottom:20px}
+.tab{flex:1;padding:11px;border:1px solid transparent;background:transparent;color:var(--dim);font-size:11.5px;font-weight:800;letter-spacing:1.5px;border-radius:9px;cursor:pointer;text-transform:uppercase;transition:.2s}
+.tab:hover{color:var(--text);border-color:rgba(250,214,183,.3)}
+.tab.active{color:#1a1a1a;background:var(--gold);border-color:var(--gold);font-weight:900}
+.field{position:relative;margin-bottom:12px}
+.field i{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:14px}
+.field input{width:100%;padding:14px 16px 14px 42px;border-radius:11px;border:1px solid rgba(237,234,235,.14);background:#1a1a1a;color:var(--text);font-size:14px;outline:none;transition:.2s}
+.field input::placeholder{color:#7d8892}
+.field input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(248,205,90,.1)}
+.btn{width:100%;margin-top:6px;padding:15px;border:0;border-radius:11px;cursor:pointer;font-size:13px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:#1a1a1a;background:var(--gold);transition:.2s}
+.btn:hover{background:#fad67a;transform:translateY(-2px)}
+.err{min-height:16px;text-align:center;margin-top:10px;color:var(--red,#e98f7b);font-size:12px;font-weight:700}
+.foot{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:600}
+#confirm-field{display:none}
+@media(max-width:480px){.card{padding:30px 23px;border-radius:18px}}
+</style>
+</head>
+<body>
+<div class="card">
+    <div class="logo-row">
+        <div class="logo-box"><img src="/assets/logo.png" alt="DEV ARAFAT GLORY"></div>
+        <div>
+            <div class="brand-name">𝗗𝗘𝗩 𝗔𝗥𝗔𝗙𝗔𝗧 𝗚𝗟𝗢𝗥𝗬</div>
+            <div class="brand-sub">Bot Control Panel</div>
+        </div>
+    </div>
+
+    <div class="tabs">
+        <button class="tab active" onclick="switchTab('login',this)">Login</button>
+        <button class="tab" onclick="switchTab('register',this)">Sign Up</button>
+    </div>
+
+    <form onsubmit="submitForm(event)">
+        <div class="field"><i class="fa-solid fa-user"></i>
+            <input id="username" type="text" placeholder="Username" autocomplete="off" required>
+        </div>
+        <div class="field"><i class="fa-solid fa-lock"></i>
+            <input id="password" type="password" placeholder="Password" autocomplete="off" required>
+        </div>
+        <div class="field" id="confirm-field"><i class="fa-solid fa-lock"></i>
+            <input id="confirm" type="password" placeholder="Confirm Password" autocomplete="off">
+        </div>
+        <div id="err" class="err"></div>
+        <button class="btn" type="submit" id="submit-btn">
+            <i class="fa-solid fa-right-to-bracket"></i> Sign In
+        </button>
+    </form>
+
+    <div class="foot">𝗗𝗘𝗩 𝗔𝗥𝗔𝗙𝗔𝗧 𝗚𝗟𝗢𝗥𝗬 SYSTEM</div>
+</div>
+
+<script>
+let mode = "login";
+
+function switchTab(m, btn){
+    mode = m;
+    document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("submit-btn").innerHTML = m === "login"
+        ? '<i class="fa-solid fa-right-to-bracket"></i> Sign In'
+        : '<i class="fa-solid fa-user-plus"></i> Create Account';
+    document.getElementById("confirm-field").style.display = m === "register" ? "block" : "none";
+    document.getElementById("err").innerText = "";
+    document.getElementById("confirm").value = "";
+}
+
+async function submitForm(e){
+    e.preventDefault();
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value;
+    const err = document.getElementById("err");
+    err.innerText = "";
+
+    if(mode === "register"){
+        const confirm = document.getElementById("confirm").value;
+        if(password !== confirm){
+            err.innerText = "❌ Password doesn't match!";
+            return;
+        }
+    }
+
+    try{
+        const r = await fetch("/api/auth/" + mode, {
+            method:"POST", headers:{"Content-Type":"application/json"},
+            body: JSON.stringify({username, password})
+        });
+        const d = await r.json();
+        if(d.ok){
+            if(mode === "register"){
+                const r2 = await fetch("/api/auth/login", {
+                    method:"POST", headers:{"Content-Type":"application/json"},
+                    body: JSON.stringify({username, password})
+                });
+                const d2 = await r2.json();
+                if(d2.ok){ location.href = "/dashboard"; return; }
+            } else {
+                location.href = "/dashboard"; return;
+            }
+        }
+        err.innerText = d.error || "Failed";
+    }catch(ex){ err.innerText = "Network error"; }
+}
+</script>
+</body>
+</html>
